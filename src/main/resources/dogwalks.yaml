@@ -1,0 +1,68 @@
+openapi: 3.0.0
+info:
+  title: Dog Walk API
+  version: 1.0.0
+paths:
+  /dogs/{id}:
+    get:
+      operationId: getDogById
+      tags:
+        - dogs
+      summary: Get dog by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Dog found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dog'
+        '404':
+          description: Dog not found
+  /walks:
+    get:
+      operationId: getWalks
+      tags:
+        - walks
+      summary: Get all dog walks
+      description: Returns a list of all walks with the dog name, date, duration in minutes, weather description, and temperature.
+      responses:
+        '200':
+          description: List of walks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WalkSummary'
+components:
+  schemas:
+    Dog:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+    WalkSummary:
+      type: object
+      properties:
+        walkId:
+          type: string
+        dogName:
+          type: string
+        date:
+          type: string
+          format: date-time
+        durationInMinutes:
+          type: integer
+        weatherDescription:
+          type: string
+        temperature:
+          type: number
+          format: double
